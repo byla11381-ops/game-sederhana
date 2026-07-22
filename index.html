@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Tangkap Kotak</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+        .info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        #target {
+            width: 80px;
+            height: 80px;
+            background: #ff3838;
+            border-radius: 10px;
+            position: absolute;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        #startBtn {
+            padding: 12px 24px;
+            font-size: 18px;
+            background: #ff9f43;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+        #startBtn:hover {
+            background: #ff6b21;
+        }
+    </style>
+</head>
+<body>
+    <h1>Game Tangkap Kotak</h1>
+    <div class="info">
+        <div>Skor: <span id="score">0</span></div>
+        <div>Waktu: <span id="time">30</span> detik</div>
+    </div>
+    <button id="startBtn">Mulai Game</button>
+    <div id="message"></div>
+    <div id="target"></div>
+
+<script>
+const targetEl = document.getElementById('target');
+const scoreEl = document.getElementById('score');
+const timeEl = document.getElementById('time');
+const messageEl = document.getElementById('message');
+const startBtn = document.getElementById('startBtn');
+
+let score = 0;
+let timeLeft = 30;
+let gameRunning = false;
+let timer;
+
+function moveTarget() {
+    const maxX = window.innerWidth - targetEl.offsetWidth;
+    const maxY = window.innerHeight - targetEl.offsetHeight;
+    const acakX = Math.floor(Math.random() * maxX);
+    const acakY = Math.floor(Math.random() * maxY);
+    targetEl.style.left = acakX + 'px';
+    targetEl.style.top = acakY + 'px';
+}
+
+targetEl.addEventListener("click", () => {
+    if (!gameRunning) return;
+    score++;
+    scoreEl.textContent = score;
+    moveTarget();
+});
+
+function startGame() {
+    score = 0;
+    timeLeft = 30;
+    gameRunning = true;
+    scoreEl.textContent = score;
+    timeEl.textContent = timeLeft;
+    messageEl.textContent = "";
+    startBtn.style.display = 'none';
+    moveTarget();
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            gameRunning = false;
+            messageEl.textContent = "Game selesai! Skor kamu: " + score;
+            startBtn.style.display = 'inline-block';
+        }
+    }, 1000);
+}
+
+startBtn.addEventListener('click', startGame);
+</script>
+</body>
+</html>
